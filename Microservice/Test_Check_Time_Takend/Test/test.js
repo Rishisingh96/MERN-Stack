@@ -1,17 +1,21 @@
-const url = `htt//localhost:3000`;
-const duration = 50;
+const autocannon = require("autocannon");
 
-const instance = autocammon ({
-    url, 
-    dataseae 
-}, (
-    error, result) =>{
-        if(err) {
-            console.error(`Error:`, err)
-        }else {
-            console.log.log(`Result:`, result);
-        }
+const instance = autocannon({
+    url: "http://localhost:3000",
+    connections: 10,   // 10 users
+    duration: 30        // 30 seconds
+}, (err, result) => {
+
+    if (err) {
+        console.error('Error:',err);
+        return;
     }
-);
 
-autocammond.track ( instance)
+    console.log('Number of requests:', result.requests.total);
+    console.log('Duration (second):', result.duration);
+});
+
+// Live progress
+autocannon.track(instance, {
+    renderProgressBar: true
+});

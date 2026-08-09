@@ -1,14 +1,17 @@
-const express = require("express")
-const margan = required("morgan")
+const express = require("express");
+const morgan = require("morgan");
 
-
-const app = express()
-app.uns(monrgan('1'))
+const app = express();
+app.use(morgan("dev"));
 
 app.get("/", (req, res) => {
-  res.send("Hello World!")
-})
+    for(let i=0; i<100000000; i++){
 
-app.listen(3000, ()=>{
-    console.log(`Server is running on http://localhost:3000`)
-})
+
+    }
+    res.send("Hello Wrold !")
+});
+
+app.listen(3000, () => {
+    console.log("Server running at http://localhost:3000");
+});
