@@ -2,7 +2,7 @@ const mongo = require('mongodb');
 
 const MongoClient = mongo.MongoClient;
 
-const MONGO_URL = "mongodb+srv://root:Rishi%409838@first-project.jiyzzyi.mongodb.net/?appName=First-Project";
+const MONGO_URL = process.env.MONGO_URI;
 
 let _db;
 
