@@ -3,7 +3,7 @@ const mysql = require('mysql2');
 const pool = mysql.createPool({
     host: 'localhost',
     user:'root',
-    password: 'Rishi@9838',
+    password: process.env.DB_PASSWORD,
     database: 'StayNest'
 });
 
